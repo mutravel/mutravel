@@ -447,7 +447,7 @@
               <span>Mitra Resmi · Kode MU-001</span>
               <span>Izin PPIU 91201044207990001</span>
             </div>
-            <div><span class="mitra-domain" id="mitraAlamatWeb">mutravel.github.io/mutravel/?mitra=anin</span></div>
+            <div><span class="mitra-domain" id="mitraAlamatWeb">mutravel.github.io/anin</span></div>
             <div class="cta-row">
               <a class="btn btn-wa" id="mitraWaHero" href="https://wa.me/6281275390322?text=Assalamualaikum%2C%20saya%20mendapat%20info%20MU%20Travel%20dari%20portofolio%20Mitra%20Anin.%20Saya%20ingin%20bertanya%20tentang%20paket%20umroh." target="_blank" rel="noopener">Chat Mitra via WhatsApp</a>
               <a class="btn btn-ghost" href="#paket">Lihat Paket Umroh</a>
@@ -787,7 +787,7 @@
         <div class="wrap">
           <div class="mitra-band">
             <h2>Jadi Mitra MU Travel</h2>
-            <p class="section-sub">Mitra resmi adalah perpanjangan tangan MU Travel di daerah masing-masing. Setiap mitra memiliki halaman portofolio sendiri, contohnya <strong style="color:#fff;">mutravel.github.io/mutravel/?mitra=anin</strong>. Calon jamaah yang mendaftar melalui mitra diteruskan ke admin MU Travel atas rekomendasi mitra tersebut.</p>
+            <p class="section-sub">Mitra resmi adalah perpanjangan tangan MU Travel di daerah masing-masing. Setiap mitra memiliki halaman portofolio sendiri, contohnya <strong style="color:#fff;">mutravel.github.io/anin</strong>. Calon jamaah yang mendaftar melalui mitra diteruskan ke admin MU Travel atas rekomendasi mitra tersebut.</p>
             <div class="mitra-grid">
               <div>
                 <div class="mitra-kosong" id="mitraListBox">
@@ -1131,13 +1131,13 @@
             var hp = normalisasiHp(m.nomor_hp);
             var baris = '<strong>' + esc(nama) + (m.kode_mitra ? ' · ' + esc(m.kode_mitra) : '') + '</strong>';
             if (wilayah) baris += 'Wilayah layanan: ' + esc(wilayah);
-            if (m.slug) baris += '<br /><a href="?mitra=' + encodeURIComponent(m.slug) + '">Lihat Portofolio Mitra Ini</a>';
+            if (m.slug) baris += '<br /><a href="' + encodeURIComponent(m.slug) + '">Lihat Portofolio Mitra Ini</a>';
             if (hp) baris += '<br /><a href="https://wa.me/' + hp + '" target="_blank" rel="noopener">Chat WhatsApp Mitra</a>';
             return baris;
           }).join('<br /><br />');
         }
 
-        // ---- Profil mitra dari alamat ?mitra=<slug> ----
+        // ---- Profil mitra dari alamat bersih /<slug> (cadangan lama: ?mitra=<slug>) ----
         var mitraAktif = null;
         function normalisasiHp(hp) {
           var d = String(hp || '').replace(/[^0-9]/g, '');
@@ -1194,7 +1194,7 @@
           document.getElementById('mitraChips').innerHTML = chips.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('');
           var aw = document.getElementById('mitraAlamatWeb');
           if (aw) {
-            if (m.slug) { aw.textContent = 'mutravel.github.io/mutravel/?mitra=' + m.slug; aw.parentElement.style.display = ''; }
+            if (m.slug) { aw.textContent = 'mutravel.github.io/' + m.slug; aw.parentElement.style.display = ''; }
             else aw.parentElement.style.display = 'none';
           }
           if (hp) {
@@ -1243,9 +1243,26 @@
           updatePaketLinks();
         }
 
-        var slugParam = null;
-        try { slugParam = new URLSearchParams(window.location.search).get('mitra'); } catch (e) {}
-        if (slugParam) slugParam = String(slugParam).trim().toLowerCase();
+        // Slug utama dibaca dari pathname: mutravel.github.io/anin -> "anin".
+        // Alamat lama ?mitra=anin tetap diterima sebagai cadangan.
+        // Path kosong (root /) -> slug null -> mitra aktif pertama ditampilkan.
+        function slugDariPath() {
+          try {
+            var segmen = window.location.pathname.split('/').filter(function (s) { return s !== ''; });
+            // Hanya path satu segmen yang dianggap slug mitra (mis. /anin).
+            // Path lebih panjang adalah jalur layanan/pra-tayang, bukan slug.
+            if (segmen.length !== 1) return null;
+            var s = decodeURIComponent(segmen[0]).trim().toLowerCase().replace(/\.html$/, '');
+            if (s === 'index' || s === '404') return null;
+            if (!/^[a-z0-9][a-z0-9-_]*$/.test(s)) return null;
+            return s;
+          } catch (e) { return null; }
+        }
+        var slugParam = slugDariPath();
+        if (!slugParam) {
+          try { slugParam = new URLSearchParams(window.location.search).get('mitra'); } catch (e) {}
+          if (slugParam) slugParam = String(slugParam).trim().toLowerCase();
+        }
         var mitraQuery = slugParam
           ? 'mu_mitra?select=*&slug=eq.' + encodeURIComponent(slugParam) + '&status=eq.aktif&tampil_di_web=eq.true&limit=1'
           : 'mu_mitra?select=*&status=eq.aktif&tampil_di_web=eq.true&order=created_at.asc&limit=1';
