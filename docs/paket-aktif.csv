@@ -1,0 +1,7 @@
+id,nama_paket,tipe,tanggal_berangkat,durasi_hari,maskapai,bandara,hotel_makkah,hotel_madinah,sisa_seat,harga_quad,harga_triple,harga_double,status,catatan
+MU-01,Umroh Sya'ban Jakarta 9 Hari,Ruby,2027-01-10,9,Saudi Arabian Airlines,Soekarno-Hatta,Maysan Al Maqam,Hayyah Golden,26,36779000,38179000,39879000,aktif,
+MU-02,Umroh Keberangkatan Jakarta 9 Hari,Ruby,2027-01-12,9,Saudi Arabian Airlines,Soekarno-Hatta,Retaj Villa,Golden Tulib Zahabi,13,37979000,,,perlu_verifikasi,"Daftar web 12 Jan 2027 tetapi halaman detail menulis 2026-10-27; harga Triple/Double tidak tampil"
+MU-03,Umroh Sya'ban Senggol Ramadhan Surabaya 16 Hari,Arafah,2027-01-27,16,Lion Air,Juanda,Tala Jayadi,Hayyah Huda,12,40179000,41479000,42979000,aktif,
+MU-04,Paket Lailatul Qadar + Syawal Aceh 17 Hari,Pahala,2027-02-25,17,Air Asia,Sultan Iskandar Muda,Mater Jiwar,Al Saha,15,44879000,50879000,55879000,aktif,
+MU-05,Umroh Lailatul Qadar + Syawal Jakarta 17 Hari,Pahala,2027-02-25,17,Air Asia,Soekarno-Hatta,Mater Jiwar,Al Saha,15,45979000,51979000,56979000,aktif,
+MU-06,Umroh Lailatul Qadar + Syawal Surabaya 17 Hari,Pahala,2027-02-25,17,Air Asia,Juanda,Mater Jiwar,Al Saha,14,46279000,,57279000,aktif,"Harga Triple di web tertulis 52790002 tidak wajar; kosongkan sampai diverifikasi"
